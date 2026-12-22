@@ -60,7 +60,7 @@ stars of `M_ScctSky` are drawn by the material. Neither comes from a download.
 
 ## The merc's rifle (Art/Weapons/MercRifle, Content/OpenSCCT/Weapons)
 
-The Halvard HV-68 "Warden" is our own work: a fictional bullpup carbine with fictional markings, modelled, unwrapped,
+The Halvard HV-68 "Warden" was made for OpenSCCT: a fictional bullpup carbine with fictional markings, modelled, unwrapped,
 textured and rigged by the scripts in `Art/Weapons/MercRifle/` (`Build-MercRifle.ps1` runs them) and imported by
 `Tools/Import/Import-MercRifle.ps1`. Those scripts generate the Halvard geometry and its four textures in
 `Content/OpenSCCT/Weapons/MercRifle/`.

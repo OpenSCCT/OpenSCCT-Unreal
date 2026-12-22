@@ -41,16 +41,18 @@ def main():
             raise ValueError(f"Bridge compiles a file outside this checkout: {file}")
     print(f"Verified {len(files)} bridge source files")
 
-    # This bank has no redistribution licence. Its text-only provenance records can remain in the snapshot.
+    # The supplied pack states no licence. It ships on the project owner's permission, which its credits must record.
+    # Every sound, including the retained originals, must match its reviewed provenance.
     bank = "content/assets/user_gun_audio"
-    files = subprocess.check_output(["git", "ls-files", "-z", "--", bank], cwd=RUNTIME)
-    for filename in files.decode().split("\0"):
-        if filename and Path(filename).suffix.lower() not in {".py", ".txt", ".json", ".md"}:
-            raise ValueError(f"Unlicensed bank contains a non-source file: {filename}")
+    credits = " ".join((RUNTIME / bank / "CREDITS.txt").read_text(encoding="utf-8").split())
+    if "project owner confirmed that this supplied pack may be redistributed" not in credits:
+        raise ValueError("The gun sound credits do not record permission to redistribute the pack")
+    files = subprocess.check_output(["git", "ls-files", "-z", "--", bank], cwd=RUNTIME).decode("utf-8").split("\0")
+    sounds = [name for name in files if name and Path(name).suffix.lower() not in converter.TEXT]
+    converter.check_sources(RUNTIME, sounds)
+    print(f"Verified {len(sounds)} gun sounds against their provenance")
 
     sources = converter.tracked_sources()
-    if any(path.startswith(bank + "/") for path in sources):
-        raise ValueError("The standalone converter includes the unlicensed sound bank")
     digest = converter.check_sources(RUNTIME, sources)
     print(f"Verified {len(sources)} converter inputs, recipe {digest}")
 

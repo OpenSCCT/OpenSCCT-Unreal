@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Fetch this edition's converter artwork
-        run: git lfs pull --include="Runtime/content/assets/cosmetics/**,Runtime/content/assets/rifles/export/**,Runtime/content/assets/sidearms/export/**,Runtime/content/assets/weapons/export/**,Runtime/content/assets/sidearm_audio/export/**,Art/Weapons/LongGuns/Export/textures/**"
+        run: git lfs pull --include="Runtime/content/assets/cosmetics/**,Runtime/content/assets/rifles/export/**,Runtime/content/assets/sidearms/export/**,Runtime/content/assets/weapons/export/**,Runtime/content/assets/sidearm_audio/export/**,Runtime/content/assets/user_gun_audio/**,Art/Weapons/LongGuns/Export/textures/**"
       - name: Run the Unreal bridge bindings probe
         working-directory: Runtime
         run: dotnet run --project ../Bridge/Probes/BindingsProbe --configuration Release

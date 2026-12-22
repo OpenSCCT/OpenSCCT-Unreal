@@ -1,7 +1,7 @@
 # Third-party assets
 
 Every asset in this repo that was not made for it, with where it came from, its licence and what it is used for.
-Original game content is never listed here because it is never committed (see README.md).
+Original game content is never listed here because it is never committed (see DEVELOPMENT.md).
 
 ## Surfaces and sky (Tools/Import, Content/OpenSCCT/ThirdParty)
 

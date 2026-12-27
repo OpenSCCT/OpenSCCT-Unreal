@@ -1,7 +1,7 @@
 """Imports the outfit models maps ship (render/outfits.json, spec/svmap/1.2/outfits.md: a team's "model": {"glb": ...})
 as skeletal meshes. Runs inside the editor's Python, with no window:
 
-    UnrealEditor-Cmd <project> -run=pythonscript -script="import_outfits.py <content root> [<map> ...]" -nullrhi
+    UnrealEditor-Cmd <project> -run=pythonscript -script="import_outfits.py <content root> [<map> ...]" -AllowCommandletRendering
 
 Every map folder <content root>/svmap/<Map> (or only the maps named) whose render/outfits.json names a glb gets it
 imported to /Game/Imported/Outfits/<Map>/<Name>/SkeletalMeshes/<Name>: the place the game looks for it

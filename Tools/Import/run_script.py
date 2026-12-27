@@ -1,6 +1,6 @@
 """Runs another editor Python script and says plainly whether it finished. Runs inside the editor's Python:
 
-    UnrealEditor-Cmd <project> -run=pythonscript -script="<full path>/run_script.py <full path>/<script>.py [arguments]" -nullrhi
+    UnrealEditor-Cmd <project> -run=pythonscript -script="<full path>/run_script.py <full path>/<script>.py [arguments]" -AllowCommandletRendering
 (forward slashes in every path: the script switch reads a backslash as an escape)
 
 The commandlet's exit code cannot be trusted for this: it is 1 whenever anything in the engine logged an error

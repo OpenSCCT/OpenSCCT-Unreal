@@ -1,7 +1,7 @@
 """Imports the converted character models (spy and merc) and everything they hold and wear as skeletal meshes.
 Runs inside the editor's Python, with no window:
 
-    UnrealEditor-Cmd <project> -run=pythonscript -script="import_characters.py <content root>" -nullrhi
+    UnrealEditor-Cmd <project> -run=pythonscript -script="import_characters.py <content root>" -AllowCommandletRendering
 
 What is imported:
   - the bodies SPerso.ATT_01 (spy) and SPerso.DEF_01 (merc), with their animations;

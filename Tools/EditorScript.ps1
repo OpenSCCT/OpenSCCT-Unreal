@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Shared by the asset scripts (dot-source it): runs one editor Python script headless (no window, -nullrhi) and
+Shared by the asset scripts (dot-source it): runs one editor Python script headless (no window) and
 reports truthfully whether it finished.
 
 .DESCRIPTION
@@ -32,7 +32,8 @@ function Invoke-ScctEditorScript {
     $log = Fwd (Join-Path $Project "Saved\Logs\$Name.log")
     Remove-Item $log -ErrorAction SilentlyContinue
     $runner = Fwd (Join-Path $PSScriptRoot 'Import\run_script.py')
-    & "$Engine\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" (Fwd "$Project\OpenSCCTUnreal.uproject") -run=pythonscript "-script=$runner $Script" -unattended -nosplash -nullrhi "-abslog=$log" *> $null
+    # Unreal 5.9 refuses to compile a material without a renderer, so this cannot run with -nullrhi.
+    & "$Engine\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" (Fwd "$Project\OpenSCCTUnreal.uproject") -run=pythonscript "-script=$runner $Script" -unattended -nosplash -AllowCommandletRendering "-abslog=$log" *> $null
     $code = $LASTEXITCODE
 
     $lines = @()

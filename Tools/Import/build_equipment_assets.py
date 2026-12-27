@@ -1,7 +1,7 @@
 """Builds the project's own equipment assets under /Game/OpenSCCT/Weapons (committed: nothing here is original
 game content). Runs inside the editor's Python, with no window:
 
-    UnrealEditor-Cmd <project> -run=pythonscript -script="build_equipment_assets.py" -nullrhi
+    UnrealEditor-Cmd <project> -run=pythonscript -script="build_equipment_assets.py" -AllowCommandletRendering
 
   Materials/M_ScctGlow         a soft self-lit glow for laser dots, muzzle flashes and torch coronas
   Materials/M_ScctLaserBeam    an additive laser ribbon with a narrow luminous core and a feathered red halo

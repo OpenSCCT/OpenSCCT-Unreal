@@ -11,7 +11,7 @@ Content\OpenSCCT\UI\Vision\M_ScctVision*.uasset. Run it after changing the shade
 Tools\Materials\Build-VisionMaterials.ps1
 #>
 param(
-    [string] $Engine = 'F:\UE_5.8',
+    [string] $Engine = 'F:\UE_5.9',
     [ValidateSet('Night','Thermal','Motion','Emf','DoubleVision')] [string] $Mode
 )
 

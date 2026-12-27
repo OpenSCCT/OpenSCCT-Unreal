@@ -23,7 +23,7 @@ OpenSCCT adapted the following artists' models for the character rigs, material 
 
 | Component | Where it ships | Licence |
 |---|---|---|
-| Unreal Engine 5.8 (Epic Games, Inc.) | the game and `Engine\` | Unreal Engine End User License Agreement: https://www.unrealengine.com/eula. The engine's own third-party notices ship as `NOTICES.txt`. |
+| Unreal Engine 5.9 (Epic Games, Inc.) | the game and `Engine\` | Unreal Engine End User License Agreement: https://www.unrealengine.com/eula. The engine's own third-party notices ship as `NOTICES.txt`. |
 | .NET runtime 10 (.NET Foundation and contributors) | `OpenSCCTUnreal\Binaries\DotNet` | MIT: https://github.com/dotnet/runtime/blob/main/LICENSE.TXT. Its `LICENSE.txt` and `ThirdPartyNotices.txt` ship in that folder. |
 | Microsoft Visual C++ Redistributable | `Prerequisites\vc_redist.x64.exe` | Microsoft Software License Terms for the Visual C++ Redistributable: https://visualstudio.microsoft.com/license-terms/vs2022-cruntime/ |
 

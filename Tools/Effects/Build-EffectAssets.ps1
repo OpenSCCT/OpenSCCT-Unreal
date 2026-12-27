@@ -13,7 +13,7 @@ param(
     [switch] $Force,
     # Material names to rebuild although they exist (the others are left as they are).
     [string[]] $Rebuild = @(),
-    [string] $Engine = 'F:\UE_5.8'
+    [string] $Engine = 'F:\UE_5.9'
 )
 
 $ErrorActionPreference = 'Stop'

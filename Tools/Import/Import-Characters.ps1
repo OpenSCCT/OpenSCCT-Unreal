@@ -30,7 +30,7 @@ param(
     [switch] $RiflesOnly,
     # Refresh only the .44 Magnum first-person model and its six improved cases.
     [switch] $MagnumReloadOnly,
-    [string] $Engine = 'F:\UE_5.8'
+    [string] $Engine = 'F:\UE_5.9'
 )
 
 $ErrorActionPreference = 'Stop'

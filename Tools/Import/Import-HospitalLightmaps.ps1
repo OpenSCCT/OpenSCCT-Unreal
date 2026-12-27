@@ -12,7 +12,7 @@ Tools\Import\Import-HospitalLightmaps.ps1 -Restore
 param(
     [Parameter(Mandatory, ParameterSetName = 'Apply')] [string] $Manifest,
     [Parameter(Mandatory, ParameterSetName = 'Restore')] [switch] $Restore,
-    [string] $Engine = 'F:\UE_5.8'
+    [string] $Engine = 'F:\UE_5.9'
 )
 
 $ErrorActionPreference = 'Stop'

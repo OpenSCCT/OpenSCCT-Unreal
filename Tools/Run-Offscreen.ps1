@@ -40,7 +40,7 @@ param(
     # Draw the map in the runtime level from its render files even when it has an imported level (a map without one
     # always is: Source/OpenSCCT/Play/ScctRuntimeMapActor.h). Point -Extra "-ScctMaps=<dir>" at maps outside the content.
     [switch] $Runtime,
-    [string] $Engine = 'F:\UE_5.8',
+    [string] $Engine = 'F:\UE_5.9',
     # A level to open instead of the imported map (-Map still names the log): /Game/OpenSCCT/Maps/L_FrontEnd for the menu.
     [string] $Level = ''
 )

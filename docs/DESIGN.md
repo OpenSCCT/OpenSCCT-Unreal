@@ -4,7 +4,7 @@ Started 2026-11-17.
 
 ## Goals
 
-- Port OpenSCCT to Unreal Engine 5.8.4, in its own repository.
+- Port OpenSCCT to Unreal Engine 5.9, in its own repository.
 - 1:1 parity with the original is not the goal. It should look AAA and better than the Godot client:
   flashy, beautiful graphics, new textures and models, a cool gun for the merc.
 - The first map pool is the Enhanced maps (the E maps: AquaE, CineE, ClubE, FactE, KrauE, MissE, MounE,

@@ -16,7 +16,7 @@ param(
     [Parameter(ParameterSetName = 'Apply')] [string] $Content = $env:SVM_CONTENT,
     [Parameter(ParameterSetName = 'Apply')] [switch] $PrepareOnly,
     [Parameter(Mandatory, ParameterSetName = 'Restore')] [switch] $Restore,
-    [string] $Engine = 'F:\UE_5.8'
+    [string] $Engine = 'F:\UE_5.9'
 )
 
 $ErrorActionPreference = 'Stop'

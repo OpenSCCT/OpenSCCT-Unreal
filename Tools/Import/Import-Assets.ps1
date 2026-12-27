@@ -10,7 +10,7 @@ Tools\Import\Import-Assets.ps1 -MaterialsOnly  # only rebuild M_ScctSurface, M_S
 #>
 param(
     [switch] $MaterialsOnly,
-    [string] $Engine = 'F:\UE_5.8'
+    [string] $Engine = 'F:\UE_5.9'
 )
 
 $ErrorActionPreference = 'Stop'

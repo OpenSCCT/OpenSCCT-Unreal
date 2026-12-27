@@ -8,7 +8,7 @@ Re-import the maps afterwards.
 Tools\Import\Import-Effects.ps1
 #>
 param(
-    [string] $Engine = 'F:\UE_5.8'
+    [string] $Engine = 'F:\UE_5.9'
 )
 
 $ErrorActionPreference = 'Stop'

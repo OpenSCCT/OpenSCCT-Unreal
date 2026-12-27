@@ -25,13 +25,13 @@ How the project is laid out, how to build it and how to test it. To play it, see
 
 ## Building
 
-Clone this repository with Git LFS installed. The Windows editor build needs Unreal Engine 5.8.4,
+Clone this repository with Git LFS installed. The Windows editor build needs Unreal Engine 5.9,
 Visual Studio with the C++ game workload, and the .NET 10 SDK specified in `Runtime/global.json`.
 
 ```powershell
 git lfs pull
 git submodule update --init Plugins/glTFRuntime
-& "F:\UE_5.8\Engine\Build\BatchFiles\Build.bat" OpenSCCTEditor Win64 Development -project="$PWD\OpenSCCTUnreal.uproject" -waitmutex
+& "F:\UE_5.9\Engine\Build\BatchFiles\Build.bat" OpenSCCTEditor Win64 Development -project="$PWD\OpenSCCTUnreal.uproject" -waitmutex
 ```
 
 Build the bridge before the first run and after C# gameplay changes. Its output goes to `Binaries/Bridge`.

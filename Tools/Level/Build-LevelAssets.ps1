@@ -8,7 +8,7 @@ Tools\Level\Build-LevelAssets.ps1
 #>
 param(
     [switch] $Force,
-    [string] $Engine = 'F:\UE_5.8'
+    [string] $Engine = 'F:\UE_5.9'
 )
 
 $ErrorActionPreference = 'Stop'

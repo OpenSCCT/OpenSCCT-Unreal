@@ -48,7 +48,7 @@ Godot game (`BuildFiles` and `DeltaInstaller` in OpenSCCT's launcher):
   to 7.8 MB with patches and 68 MB without, with the `.ucas` unchanged. A patch takes about 5 minutes to make for the `.ucas` and 1.5
   minutes for the exe, up to four at a time, and about a second to apply.
 - **The patch format** is `Tools/ReleaseDelta`. For ordinary files up to 256 MiB it uses bsdiff's suffix-array
-  matcher. For larger single-partition UE 5.8 `.ucas` files, `diff-iostore` reads each version's companion
+  matcher. For larger single-partition UE 5.9 `.ucas` files, `diff-iostore` reads each version's companion
   `.utoc` and matches compressed blocks by SHA-256. Missing or unsupported tables fall back to the file's blob.
   Both methods write an `OSCTDIF1` container of three zlib streams (control,
   diff, extra), with both files' sizes and SHA-256 in the header. The format is described in `Program.cs`.
@@ -85,7 +85,7 @@ to produce the Linux and Windows standalone server archives and their checksums.
 
 1. Bump `ProjectVersion` in `Config/DefaultGame.ini` and commit. Push to `origin/main`.
 2. Pull the Git LFS assets with `git lfs pull`.
-3. Initialize the pinned glTFRuntime plugin with `git submodule update --init --recursive` and run the script. It needs Unreal Engine 5.8 (`-Engine` or `UE_ROOT`, default `F:\UE_5.8`), the .NET 10 SDK, a
+3. Initialize the pinned glTFRuntime plugin with `git submodule update --init --recursive` and run the script. It needs Unreal Engine 5.9 (`-Engine` or `UE_ROOT`, default `F:\UE_5.9`), the .NET 10 SDK, a
    clean tree and an unused tag:
 
    ```powershell

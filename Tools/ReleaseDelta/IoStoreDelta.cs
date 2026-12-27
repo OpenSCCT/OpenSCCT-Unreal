@@ -12,7 +12,7 @@ internal static class IoStoreDelta
 {
     private readonly record struct Block(long Offset, int Size);
 
-    // FIoStoreTocHeader and FIoStoreTocCompressedBlockEntry, as written by UE 5.8.
+    // FIoStoreTocHeader and FIoStoreTocCompressedBlockEntry, as written by UE 5.8 and 5.9.
     // Unknown layouts and partitioned containers can use the release's full-file download.
     private static Block[]? ReadBlocks(string container, long length)
     {

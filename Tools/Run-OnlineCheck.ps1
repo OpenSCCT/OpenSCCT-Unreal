@@ -64,7 +64,7 @@ param(
     # Run the audio engine without a sound device (-DeterministicAudio) instead of no audio engine (-nosound), so
     # voices really play (voice chat's playback, the submixes), into nothing.
     [switch] $NullAudio,
-    [string] $Engine = 'F:\UE_5.8'
+    [string] $Engine = 'F:\UE_5.9'
 )
 
 $ErrorActionPreference = 'Stop'

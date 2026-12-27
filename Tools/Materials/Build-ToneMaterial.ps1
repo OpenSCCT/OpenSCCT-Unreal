@@ -10,7 +10,7 @@ Content\OpenSCCT\Materials\M_ScctTone.uasset. Run it after changing the shader t
 Tools\Materials\Build-ToneMaterial.ps1
 #>
 param(
-    [string] $Engine = 'F:\UE_5.8'
+    [string] $Engine = 'F:\UE_5.9'
 )
 
 $ErrorActionPreference = 'Stop'

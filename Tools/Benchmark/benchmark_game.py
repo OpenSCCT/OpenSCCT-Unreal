@@ -232,7 +232,7 @@ def main():
     parser.add_argument("--map-source", choices=("auto", "cooked", "runtime"), default="auto")
     parser.add_argument("--bots", type=int, choices=range(4), default=2)
     parser.add_argument("--project", type=Path, default=DEFAULT_PROJECT)
-    parser.add_argument("--engine", type=Path, default=Path("F:/UE_5.8"), help="Unreal Engine root")
+    parser.add_argument("--engine", type=Path, default=Path("F:/UE_5.9"), help="Unreal Engine root")
     parser.add_argument("--content", type=Path, default=os.getenv("SVM_CONTENT") or None,
                         help="converted content directory (defaults to SVM_CONTENT or game discovery)")
     parser.add_argument("--output", type=Path, help="parent directory for a fresh run directory")

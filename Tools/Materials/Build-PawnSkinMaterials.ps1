@@ -13,7 +13,7 @@ Source\OpenSCCT\Play\ScctPawnSkins draws them. Run it after changing that script
 Tools\Materials\Build-PawnSkinMaterials.ps1
 #>
 param(
-    [string] $Engine = 'F:\UE_5.8'
+    [string] $Engine = 'F:\UE_5.9'
 )
 
 $ErrorActionPreference = 'Stop'

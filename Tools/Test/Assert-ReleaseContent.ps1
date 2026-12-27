@@ -3,7 +3,7 @@
 param(
     [Parameter(Mandatory)][string]$Stage,
     [Parameter(Mandatory)][string]$OpenScct,
-    [string]$Engine = $(if ($env:UE_ROOT) { $env:UE_ROOT } else { 'F:\UE_5.8' }),
+    [string]$Engine = $(if ($env:UE_ROOT) { $env:UE_ROOT } else { 'F:\UE_5.9' }),
     [string]$Report,
     # The imported levels the release bundles (Content/Imported/Maps/<Map>/<Map>.umap).
     [string[]]$ImportedMaps = @()

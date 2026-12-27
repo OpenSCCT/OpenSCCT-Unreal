@@ -11,7 +11,7 @@ param(
     [string] $Content = $env:SVM_CONTENT,
     # Only these map folders (default: every map with an outfits.json).
     [string[]] $Maps = @(),
-    [string] $Engine = 'F:\UE_5.8'
+    [string] $Engine = 'F:\UE_5.9'
 )
 
 $ErrorActionPreference = 'Stop'

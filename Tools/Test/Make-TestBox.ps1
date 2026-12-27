@@ -15,7 +15,7 @@ Tools\Test\Make-TestBox.ps1
 param(
     # The fixture folder (manifest.json, render\world.glb, sim\...).
     [string] $Fixture = '',
-    [string] $Engine = 'F:\UE_5.8'
+    [string] $Engine = 'F:\UE_5.9'
 )
 
 $ErrorActionPreference = 'Stop'

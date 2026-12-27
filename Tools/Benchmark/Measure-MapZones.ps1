@@ -1,7 +1,7 @@
 param(
     [string[]]$Maps = @('MounE', 'AquaE'),
     [switch]$Diagnose,
-    [string]$Engine = 'F:/UE_5.8',
+    [string]$Engine = 'F:/UE_5.9',
     [string]$Content = $env:SVM_CONTENT,
     [int]$Width = 2560,
     [int]$Height = 1440

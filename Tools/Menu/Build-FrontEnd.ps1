@@ -10,7 +10,7 @@ at any time; the menu itself is C++ (Source/OpenSCCT/Menu). Build the C++ first:
 Tools\Menu\Build-FrontEnd.ps1
 #>
 param(
-    [string] $Engine = 'F:\UE_5.8'
+    [string] $Engine = 'F:\UE_5.9'
 )
 
 $ErrorActionPreference = 'Stop'

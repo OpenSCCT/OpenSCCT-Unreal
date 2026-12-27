@@ -1,7 +1,7 @@
 param(
     [Parameter(Mandatory)] [ValidatePattern('^[A-Za-z0-9_-]+$')] [string] $Map,
     [Parameter(Mandatory)] [string] $Content,
-    [string] $Engine = 'F:\UE_5.8',
+    [string] $Engine = 'F:\UE_5.9',
     [string] $Project = (Resolve-Path "$PSScriptRoot/../..").Path
 )
 $ErrorActionPreference = 'Stop'

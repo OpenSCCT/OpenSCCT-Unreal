@@ -16,7 +16,7 @@ param(
     [string] $Content = $env:SVM_CONTENT,
     # The bundled runtime includes the authored fixtures\hub map.
     [string] $OpenScct = "$PSScriptRoot\..\..\Runtime",
-    [string] $Engine = 'F:\UE_5.8'
+    [string] $Engine = 'F:\UE_5.9'
 )
 
 $ErrorActionPreference = 'Stop'

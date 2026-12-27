@@ -47,7 +47,7 @@ The game build staged with the cook: Development (default) or Shipping. The cook
 The output folder. Default Saved/MapPaks.
 
 .PARAMETER Engine
-The Unreal Engine 5.8 root (the folder holding Engine\). Default: UE_ROOT, else F:\UE_5.8.
+The Unreal Engine 5.9 root (the folder holding Engine\). Default: UE_ROOT, else F:\UE_5.9.
 
 .PARAMETER SkipBuild
 Do not build the editor and the game first (they must already be built).
@@ -62,7 +62,7 @@ param(
     [ValidateSet('Development', 'Shipping')]
     [string]$Configuration = 'Development',
     [string]$Out = '',
-    [string]$Engine = $(if ($env:UE_ROOT) { $env:UE_ROOT } else { 'F:\UE_5.8' }),
+    [string]$Engine = $(if ($env:UE_ROOT) { $env:UE_ROOT } else { 'F:\UE_5.9' }),
     [switch]$SkipBuild
 )
 
@@ -103,7 +103,7 @@ $ubt = Join-Path $Engine 'Engine/Build/BatchFiles/Build.bat'
 if (-not (Test-Path -LiteralPath $uat)) { Fail "no Unreal Engine at $Engine (pass -Engine or set UE_ROOT)" }
 $engineBuild = Get-Content -LiteralPath (Join-Path $Engine 'Engine/Build/Build.version') -Raw | ConvertFrom-Json
 $engineVersion = "$($engineBuild.MajorVersion).$($engineBuild.MinorVersion).$($engineBuild.PatchVersion)"
-if ("$($engineBuild.MajorVersion).$($engineBuild.MinorVersion)" -ne '5.8') { Fail "the engine at $Engine is $engineVersion; the project is 5.8" }
+if ("$($engineBuild.MajorVersion).$($engineBuild.MinorVersion)" -ne '5.9') { Fail "the engine at $Engine is $engineVersion; the project is 5.9" }
 $gameIni = Get-Content -LiteralPath (Join-Path $repo 'Config/DefaultGame.ini') -Raw
 $gameVersion = [regex]::Match($gameIni, '(?m)^ProjectVersion=(\S+)\s*$').Groups[1].Value
 if (-not $gameVersion) { Fail 'no ProjectVersion in Config/DefaultGame.ini' }

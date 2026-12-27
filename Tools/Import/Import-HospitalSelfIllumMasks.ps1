@@ -17,7 +17,7 @@ param(
     [Parameter(ParameterSetName = 'Apply')] [switch] $PrepareOnly,
     [Parameter(ParameterSetName = 'Apply')] [string] $Manifest,
     [Parameter(Mandatory, ParameterSetName = 'Restore')] [switch] $Restore,
-    [string] $Engine = 'F:\UE_5.8'
+    [string] $Engine = 'F:\UE_5.9'
 )
 
 $ErrorActionPreference = 'Stop'

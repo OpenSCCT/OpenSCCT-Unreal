@@ -1,4 +1,4 @@
-param([string] $Engine = 'F:\UE_5.8')
+param([string] $Engine = 'F:\UE_5.9')
 
 $ErrorActionPreference = 'Stop'
 $project = (Resolve-Path "$PSScriptRoot\..\..").Path

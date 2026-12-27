@@ -10,7 +10,7 @@ Content\OpenSCCT\UI\Vision\M_ScctPoisonDodge.uasset. Run it after changing the s
 Tools\Materials\Build-PoisonMaterial.ps1
 #>
 param(
-    [string] $Engine = 'F:\UE_5.8'
+    [string] $Engine = 'F:\UE_5.9'
 )
 
 $ErrorActionPreference = 'Stop'

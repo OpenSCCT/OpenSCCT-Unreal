@@ -10,7 +10,7 @@ param(
     [string] $Content = $env:SVM_CONTENT,
     [switch] $PropsOnly,
     [switch] $NativeLighting,
-    [string] $Engine = 'F:\UE_5.8'
+    [string] $Engine = 'F:\UE_5.9'
 )
 
 $ErrorActionPreference = 'Stop'

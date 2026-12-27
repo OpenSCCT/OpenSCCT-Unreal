@@ -15,7 +15,7 @@ param(
     [int] $Threads = 3,
     [Parameter(Mandatory, ParameterSetName = 'Prepare')] [switch] $PrepareOnly,
     [Parameter(Mandatory, ParameterSetName = 'Validate')] [switch] $ValidateOnly,
-    [string] $Engine = 'F:/UE_5.8'
+    [string] $Engine = 'F:/UE_5.9'
 )
 
 $ErrorActionPreference = 'Stop'

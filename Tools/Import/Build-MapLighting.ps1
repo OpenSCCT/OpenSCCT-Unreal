@@ -2,7 +2,7 @@ param(
     [Parameter(Mandatory)] [ValidatePattern('^[A-Za-z0-9_-]+$')] [string] $Map,
     [Parameter(Mandatory)] [string] $Content,
     [ValidateSet('Preview','Medium','High','Production')] [string] $Quality = 'High',
-    [string] $Engine = 'F:\UE_5.8'
+    [string] $Engine = 'F:\UE_5.9'
 )
 $ErrorActionPreference = 'Stop'
 $project = (Resolve-Path "$PSScriptRoot/../..").Path

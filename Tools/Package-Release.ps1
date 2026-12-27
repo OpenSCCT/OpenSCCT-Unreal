@@ -57,7 +57,7 @@ Shipping (default) or Development. A Development package keeps the console and l
 The output folder. Default Saved/Release/<version>.
 
 .PARAMETER Engine
-The Unreal Engine 5.8 root (the folder holding Engine\). Default: UE_ROOT, else F:\UE_5.8.
+The Unreal Engine 5.9 root (the folder holding Engine\). Default: UE_ROOT, else F:\UE_5.9.
 
 .PARAMETER Repository
 The GitHub repository (owner/name) the release is published to. Players' launchers read its releases without a
@@ -91,7 +91,7 @@ param(
     [ValidateSet('Shipping', 'Development')]
     [string]$Configuration = 'Shipping',
     [string]$Out = '',
-    [string]$Engine = $(if ($env:UE_ROOT) { $env:UE_ROOT } else { 'F:\UE_5.8' }),
+    [string]$Engine = $(if ($env:UE_ROOT) { $env:UE_ROOT } else { 'F:\UE_5.9' }),
     [string]$Repository = 'OpenSCCT/OpenSCCT-Unreal',
     [switch]$NoDotNet,
     [string[]]$Base = @(),
@@ -246,7 +246,7 @@ $uat = Join-Path $Engine 'Engine/Build/BatchFiles/RunUAT.bat'
 if (-not (Test-Path -LiteralPath $uat)) { Fail "no Unreal Engine at $Engine (pass -Engine or set UE_ROOT)" }
 $engineBuild = Get-Content -LiteralPath (Join-Path $Engine 'Engine/Build/Build.version') -Raw | ConvertFrom-Json
 $engineVersion = "$($engineBuild.MajorVersion).$($engineBuild.MinorVersion).$($engineBuild.PatchVersion)"
-if ("$($engineBuild.MajorVersion).$($engineBuild.MinorVersion)" -ne '5.8') { Fail "the engine at $Engine is $engineVersion; the project is 5.8" }
+if ("$($engineBuild.MajorVersion).$($engineBuild.MinorVersion)" -ne '5.9') { Fail "the engine at $Engine is $engineVersion; the project is 5.9" }
 $vcRedist = Join-Path $Engine 'Engine/Extras/Redist/en-us/vc_redist.x64.exe'
 if (-not (Test-Path -LiteralPath $vcRedist)) { Fail "no $vcRedist in the engine" }
 

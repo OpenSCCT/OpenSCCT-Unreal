@@ -20,7 +20,7 @@ param(
     [string] $Content = $env:SVM_CONTENT,
     # Which fixtures to import (default: all of them).
     [string[]] $Fixtures = @('TestRange'),
-    [string] $Engine = 'F:\UE_5.8'
+    [string] $Engine = 'F:\UE_5.9'
 )
 
 $ErrorActionPreference = 'Stop'

@@ -12,7 +12,7 @@ Tools\Import\Import-HospitalEffectTextures.ps1 -Restore
 param(
     [string] $Content = $env:SVM_CONTENT,
     [switch] $Restore,
-    [string] $Engine = 'F:\UE_5.8'
+    [string] $Engine = 'F:\UE_5.9'
 )
 
 $ErrorActionPreference = 'Stop'

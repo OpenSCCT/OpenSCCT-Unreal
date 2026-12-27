@@ -8,7 +8,7 @@ the surface or sky material, or to the default sky of map_skies.json.
 Tools\Import\Make-RuntimeMap.ps1
 #>
 param(
-    [string] $Engine = 'F:\UE_5.8'
+    [string] $Engine = 'F:\UE_5.9'
 )
 
 $ErrorActionPreference = 'Stop'

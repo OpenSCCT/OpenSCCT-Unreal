@@ -94,7 +94,7 @@ To rebuild it, collect the converted maps in one content folder (`svmap/<Map>` a
 Tools/Effects/Build-EffectAssets.ps1 -Content $c
 Tools/Import/Import-Characters.ps1 -Content $unreal
 Tools/Import/Import-Map.ps1 -Map CineE -Content $c      # each map in the list
-Tools/Import/Import-Map.ps1 -Map AquaE -Content $c -NativeLighting   # AquaE and MounE use lighting baked by Unreal
+Tools/Import/Import-Map.ps1 -Map TME30 -Content $c -PropsOnly   # also TME33 and TSP29: only their moving props are bundled
 Tools/Import/Import-HubMap.ps1 -Content $c
 ```
 

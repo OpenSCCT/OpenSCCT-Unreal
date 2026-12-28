@@ -6,7 +6,7 @@ A release includes a standalone Windows game ZIP, a checksum and metadata for pl
 ## What a release contains
 
 - The game cooks its tracked front end, runtime map, project materials, weapons and third-party art. The setup tool shipped with Unreal prepares retail maps, characters, equipment and sound from the player's Steam installation. The bridge ships the project's Hub and TestBox fixtures.
-- The release cook excludes `/Game/Imported`. `Tools/Test/Assert-ReleaseContent.ps1` checks the staged inventories, compares project packages with the tracked source list and hashes the loose fixtures against this repository’s Runtime fixtures. Each successful package leaves `cook-audit.json` alongside the release files.
+- The release cook includes the maps, characters and effects imported on the release machine under `/Game/Imported`. They are never committed. See [the imported content](#the-imported-content). `Tools/Test/Assert-ReleaseContent.ps1` checks the staged inventories, compares project packages with the tracked source list and hashes the loose fixtures against this repository’s Runtime fixtures. Each successful package leaves `cook-audit.json` alongside the release files.
 - The C# bridge builds directly from the source in `Runtime/`. The Windows package also includes its content setup tool, converter and Python runtime under `contenttools/`.
 - A private .NET 10 runtime in `Binaries/DotNet`, copied from the newest installed 10.x runtime. Players then need
   no .NET installed. Developers can omit it in a local-only package with `-NoDotNet`.
@@ -80,6 +80,41 @@ The release manifest records the Unreal commit and the Git tree of its runtime. 
 
 Run `pwsh Tools/Package-DedicatedServer.ps1 -Version <Unreal version> -Out Saved/Release/<Unreal version>`
 to produce the Linux and Windows standalone server archives and their checksums. See [dedicated server setup](../Deployment/Dedicated/README.md).
+
+## The imported content
+
+A release bundles every level under `Content/Imported/Maps`, with `Content/Imported/Chars` and `Content/Imported/Fx`. Git ignores
+that folder, so a fresh clone has none of it and a release made from one would lose maps. Releases up to 0.1.17 bundle 19 maps
+and the Hub: AquaE, CineE, ClubE, FactE, KrauE, MissE, MounE, MuseE, OrphE, PolaE, RiveE, SancE, ScheE, StatE, SteeE, TSP20,
+TSP21, TestRange and VertE.
+
+To rebuild it, collect the converted maps in one content folder (`svmap/<Map>` and `shared`), then run:
+
+```powershell
+Tools/Effects/Build-EffectAssets.ps1 -Content $c
+Tools/Import/Import-Characters.ps1 -Content $unreal
+Tools/Import/Import-Map.ps1 -Map CineE -Content $c      # each map in the list
+Tools/Import/Import-Map.ps1 -Map AquaE -Content $c -NativeLighting   # AquaE and MounE use lighting baked by Unreal
+Tools/Import/Import-HubMap.ps1 -Content $c
+```
+
+The characters must come from this repository's own converter. The main game's converted content lacks Unreal's four extra long
+guns. From `Runtime/content`: `python -m svmbuild classes chars --game "<Steam folder>/Versus" --out $unreal`.
+
+Releases up to 0.1.16 also had restored textures on MounE. See [the restoration guide](HOSPITAL-TEXTURE-RESTORATION.md). 0.1.17 ships
+the map with its original textures.
+
+Compare the result with the last release before publishing: its `OpenSCCTUnreal-Windows.utoc` lists every asset it shipped.
+
+## DLSS and FSR
+
+The engine needs the DLSS, Streamline and FSR plugins in `Engine/Plugins/Marketplace`, or the game is built without those options
+and nothing warns about it. NVIDIA and AMD had no release for Unreal 5.9 when this was written. `Tools/Port-Upscalers.ps1` builds
+their 5.8 plugins for 5.9 from an engine that has them:
+
+```powershell
+Tools/Port-Upscalers.ps1 -From F:/UE_5.8 -EngineRoot F:/UE_5.9
+```
 
 ## Procedure
 
